@@ -2,6 +2,11 @@ spring:
   application:
     name: tuneet-be
 
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:3306/tuneet_db?createDatabaseIfNotExist=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
     username: ${DB_USERNAME}
@@ -18,8 +23,36 @@ spring:
 
 jwt:
   secret: ${JWT_SECRET}
-  expiration: 1800000
+  access-token-expiration: 1800000
   refresh-token-expiration: 1209600000
 
+cloud:
+  aws:
+    credentials:
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+    region:
+      static: ap-northeast-2
+    s3:
+      bucket: ${AWS_S3_BUCKET}
+
+firebase:
+  credentials: ${FIREBASE_CREDENTIALS:}
+  link-base-url: https://www.tuneet.site # 푸시 알림을 누르면 이동할 프론트 주소
+
+music-api:
+  base-url: ${MUSIC_API_BASE_URL}
+  api-key: ${MUSIC_API_KEY}
+
+# 유튜브 뮤직 연동 (값이 없어도 서버는 뜨고, 연동 기능을 쓸 때 실패)
+google:
+  oauth:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:}
+
+platform:
+  token-key: ${PLATFORM_TOKEN_KEY:}
+
 cors:
-  allowed-origins: http://localhost:3000,http://localhost:5173
+  allowed-origins: http://localhost:3000,http://localhost:5173,https://tuneet.site,https://www.tuneet.site
